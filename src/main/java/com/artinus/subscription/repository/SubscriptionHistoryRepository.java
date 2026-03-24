@@ -1,0 +1,11 @@
+package com.artinus.subscription.repository;
+
+import com.artinus.subscription.domain.Member;
+import com.artinus.subscription.domain.SubscriptionHistory;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface SubscriptionHistoryRepository extends JpaRepository<SubscriptionHistory, Long> {
+    List<SubscriptionHistory> findByMemberOrderByCreatedAtAsc(Member member);
+}
